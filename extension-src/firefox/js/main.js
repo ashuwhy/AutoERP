@@ -261,7 +261,7 @@ const asks = document.getElementById("login-asks");
 const questionKey = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 
 async function savedLogin() {
-    return (await chrome.storage.local.get("login")).login;
+    return loadLogin();
 }
 
 function loginSay(text, tone = "") {
@@ -397,7 +397,7 @@ async function keepLogin() {
         else delete answers[input.dataset.key];
     }
     const password = loginForm.password.value || (same ? login.password : "");
-    await chrome.storage.local.set({ login: { roll, password, answers } });
+    await storeLogin({ roll, password, answers });
     showLogin();
 }
 

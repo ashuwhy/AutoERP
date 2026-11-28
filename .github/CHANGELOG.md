@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.6.5 (2026-11-28)
+
+
+### Features
+
+* **Login**: the saved ERP password and security answers are stored encrypted, so they no longer show as plain text to anyone who glances at the extension's storage in DevTools or a storage viewer. A login saved by an earlier version is encrypted the first time you open the popup or ERP's login page, with nothing to retype. [PRIVACY.md](../PRIVACY.md) says what this hides and what it does not
+
 ## 2.6.4 (2026-11-28)
 
 

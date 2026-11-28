@@ -16,7 +16,7 @@
         await new Promise((resolve) => document.addEventListener("prerenderingchange", resolve, { once: true }));
     }
     const field = (id) => document.getElementById(id);
-    const { login } = await chrome.storage.local.get("login");
+    const login = await loadLogin();
     const changing = Boolean(field("forceChangeForm"));
     if (!login?.roll || !(changing || (field("loginForm") && login.password))) return;
 
@@ -97,11 +97,11 @@
     }
 
     async function keepAnswer(question, answer) {
-        const { login: now } = await chrome.storage.local.get("login");
+        const now = await loadLogin();
         if (!answer || now?.roll !== field("user_id").value.trim().toUpperCase()) return;
         if (now.answers?.[question] === answer) return;
         now.answers = { ...now.answers, [question]: answer };
-        await chrome.storage.local.set({ login: now });
+        await storeLogin(now);
     }
 
     // ERP keeps one security question per session, the last one any of your login tabs asked for, so
@@ -123,7 +123,7 @@
             fire(field("user_id"), ["blur"]);
             const fresh = await waitFor(() => asked && !box.readOnly && questionKey(field("question").textContent), 10000);
             watch.disconnect();
-            const { login: now } = await chrome.storage.local.get("login");
+            const now = await loadLogin();
             const saved = fresh && now?.answers?.[fresh];
             if (saved && (refusals.get(pair(fresh, saved)) || 0) < 2) {
                 box.value = saved;
@@ -140,10 +140,10 @@
 
     async function otpRefused(question, answer, message) {
         if (/security question/i.test(message)) return answerRefused(question, answer);
-        const { login: now } = await chrome.storage.local.get("login");
+        const now = await loadLogin();
         if (/password/i.test(message) && now?.password === field("password").value) {
             delete now.password;
-            await chrome.storage.local.set({ login: now });
+            await storeLogin(now);
             return say("ERP says the saved password is wrong. Save the new one in AutoERP, then reload this page.", "err");
         }
         say(`ERP did not send the OTP. ${message}`, "err");
@@ -240,9 +240,9 @@
             if (!sent || !box.classList.contains("alert-success")) return;
             const password = sent;
             sent = "";
-            const { login: now } = await chrome.storage.local.get("login");
+            const now = await loadLogin();
             if (now?.roll !== roll) return;
-            await chrome.storage.local.set({ login: { ...now, password } });
+            await storeLogin({ ...now, password });
             say("New password saved in AutoERP. It fills that one from the next login on.", "ok");
         }).observe(box, { attributes: true, childList: true });
         await mountCard();

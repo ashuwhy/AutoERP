@@ -39,7 +39,7 @@ AutoERP is on [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/a
 
 AutoERP never asks for an OTP by itself, so a tab loading in the background, a restored session or the login page after you sign out mails you nothing. If ERP asks you for a new password after the OTP, AutoERP fills the current one and saves the new one once ERP accepts it.
 
-Once you log out, AutoERP leaves the login page alone until you reload it. Your login stays on your computer, unencrypted, and goes only to ERP's login and password-change pages.
+Once you log out, AutoERP leaves the login page alone until you reload it. Your login stays on your computer and goes only to ERP's login and password-change pages. The password and answers are stored encrypted, so they don't show in DevTools or a screenshot; [PRIVACY.md](PRIVACY.md) says what that hides and what it doesn't.
 
 ![The AutoERP popup](brand/store/screenshot-1.png)
 
