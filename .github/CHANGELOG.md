@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.6.6 (2026-11-29)
+
+
+### Fixes
+
+* **CDC notice board**: a form posted today for a company that reads **Not eligible**, **Missed** or **Not applied** on your company board now reads that in place of **Mark filled**, once the board has loaded after the notice went up. Before, it stayed in **Forms to fill** until you opened the board on a later day
+
 ## 2.6.5 (2026-11-28)
 
 

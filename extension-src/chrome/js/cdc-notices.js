@@ -269,7 +269,7 @@ cdcSwitch(async (wanted) => {
             changed = true;
         }
         if ("cdcCompaniesAt" in changes) {
-            changed ||= istDay(changes.cdcCompaniesAt.newValue) !== istDay(companiesAt);
+            changed ||= changes.cdcCompaniesAt.newValue !== companiesAt;
             companiesAt = changes.cdcCompaniesAt.newValue;
         }
         if (changed && drawn) refreshMarks();
@@ -290,10 +290,11 @@ cdcSwitch(async (wanted) => {
 
     // Whose form it is: not mine when every notice carrying it has a list that leaves me out, or when every company it is
     // for reads missed, not eligible or closed on the company board. A list that has me keeps it mine whatever the board
-    // says. A company's state is the best over the board names sameCompany matches, and a form whose newest notice is
-    // posted on or after the IST day I last opened the company page keeps it mine, as that visit may not have had the
-    // role yet. The board lists every company open to me, so a company it does not know reads not eligible once I opened
-    // it on a later day than that company's first notice: Havells' Date extension had a form I never saw on the board.
+    // says. A company's state is the best over the board names sameCompany matches, and a form whose newest notice was
+    // posted after the company page last read ERP's role list keeps it mine, as that read may not have had the role yet.
+    // A notice time has no seconds, so a read inside the notice's own minute counts as before it.
+    // The board lists every company open to me, so a company it does not know reads not eligible once I opened it on a
+    // later day than that company's first notice: Havells' Date extension had a form I never saw on the board.
     // It stays mine when a board name shares a word with it that few companies use, or runs two of its words together
     // ("QICAP" for "Qi Cap"), a spelling sameCompany misses, and when the name is CDC's own ("CDC Placement Schedule").
     // No company keeps the form mine. Each name is matched once until the board changes, since every keystroke asks for
@@ -345,11 +346,10 @@ cdcSwitch(async (wanted) => {
         if (lists.includes("in")) return null;
         if (lists.every((l) => l === "out")) return "Not in this list";
         if (!companyStates) return null;
-        const day = istDay(companiesAt);
-        const fresh = istDay(f.notices[0].posted) >= day;
+        const fresh = f.notices[0].posted + 6e4 > companiesAt;
         const states = [...f.companies].map((name) => {
             const state = name && stateOf(name);
-            if (state === "unlisted") return day > firstDay(name) ? "not" : null;
+            if (state === "unlisted") return istDay(companiesAt) > firstDay(name) ? "not" : null;
             return fresh ? null : state;
         });
         return states.every((s) => GONE[s]) ? GONE[ORDER.find((s) => states.includes(s))] : null;

@@ -75,6 +75,8 @@ cdcSwitch(async (wanted) => {
     const now = () => Date.now();
     const keyOf = (args) => args && `${args[2]}:${args[1]}:${args[0]}`;
     const roll = document.documentElement.innerHTML.match(/resume\('(\w+)'/)?.[1];
+    // The notice board judges a form by when this list was read, however much later a verdict saves it again.
+    const readAt = Date.now();
     const [{ shadow, show }, feed] = await Promise.all([
         mountPanel("autoerp-cdc", anchor, CSS, HTML),
         cdcFetch("ERPMonitoring.htm?action=fetchData&jqqueryid=37").catch(() => null),
@@ -425,7 +427,7 @@ cdcSwitch(async (wanted) => {
             const cls = chipOf(r).cls === "checking" ? "check" : chipOf(r).cls;
             if (!(r.company in companies) || states.indexOf(cls) < states.indexOf(companies[r.company])) companies[r.company] = cls;
         }
-        await chrome.storage.local.set({ cdcJnf: pruned, cdcApplied: [...applied], cdcCompanies: companies, cdcCompaniesAt: Date.now() });
+        await chrome.storage.local.set({ cdcJnf: pruned, cdcApplied: [...applied], cdcCompanies: companies, cdcCompaniesAt: readAt });
     }
 
     // ERP's role page says one of: "Apply with CV1 ...", "Cancel apply View applied Resume", or why
