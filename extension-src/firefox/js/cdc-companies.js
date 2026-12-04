@@ -325,7 +325,8 @@ cdcSwitch(async (wanted) => {
         ctc: (a, b) => a.pay[0] - b.pay[0] || a.pay[1].localeCompare(b.pay[1]) || b.pay[2] - a.pay[2],
         az: (a, b) => a.company.localeCompare(b.company, "en"),
     };
-    // Open and upcoming roles put what you can act on first. Closed ones have no groups: nothing there takes an application.
+    // Under Closing soonest, open and upcoming roles put what you can act on first. Closed ones have no groups: nothing
+    // there takes an application. Highest CTC and Company A-Z have none either, so the order is the one picked.
     const groupOf = { can: 0, check: 1, checking: 1, applied: 2, not: 3 };
     // All lists open roles, then upcoming, then closed, whatever the sort.
     const rank = { open: 0, soon: 1, closed: 2 };
@@ -338,7 +339,7 @@ cdcSwitch(async (wanted) => {
         const by = sorts[$("sort").value];
         return list.sort((a, b) => {
             const [x, y] = [place.get(a), place.get(b)];
-            return x.rank - y.rank || x.group - y.group || by?.(a, b) || order[x.t](a, b);
+            return x.rank - y.rank || (by ? by(a, b) : x.group - y.group) || order[x.t](a, b);
         });
     }
 

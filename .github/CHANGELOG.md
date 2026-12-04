@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.6.7 (2026-12-03)
+
+
+### Fixes
+
+* **CDC company board**: **Highest CTC** and **Company A-Z** order roles by CTC or by name alone. Before, roles you could apply to came first, so an 18.5 L role that read **Not eligible** sat below 15 L roles you could apply to. **Closing soonest** still lists what you can apply to first, and **All** still lists open roles, then upcoming, then closed
+
 ## 2.6.6 (2026-11-29)
 
 
